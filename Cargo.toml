@@ -1,0 +1,49 @@
+[package]
+name = "ngr"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+description = "A modern ngrep in Rust, with TCP reassembly and TLS keylog decryption"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/rustfika/ngr"
+homepage = "https://github.com/rustfika/ngr"
+readme = "README.md"
+keywords = ["ngrep", "network", "grep", "tls", "https"]
+categories = ["command-line-utilities", "network-programming"]
+
+[dependencies]
+obs-core    = "0.1"
+obs-capture = "0.1"
+obs-decode  = "0.1"
+obs-tls     = "0.1"
+obs-render  = "0.1"
+obs-tui     = "0.1"
+
+anyhow = "1"
+clap = { version = "4", features = ["derive", "env"] }
+tokio = { version = "1", features = ["full"] }
+regex = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[dev-dependencies]
+assert_cmd = "2"
+predicates = "3"
+insta = { version = "1", features = ["yaml"] }
+pcap = "2"
+
+[[bench]]
+name = "vs_ngrep"
+harness = false
+
+# === 本地开发：把 obs-* 临时指向 ../obs 内的 crate ===
+# 当你需要在工具和库之间往复迭代时取消下面注释。
+# 提交前请务必注释回去并 `cargo check --no-default-features` 验证。
+#
+# [patch.crates-io]
+# obs-core    = { path = "../obs/crates/obs-core" }
+# obs-capture = { path = "../obs/crates/obs-capture" }
+# obs-decode  = { path = "../obs/crates/obs-decode" }
+# obs-tls     = { path = "../obs/crates/obs-tls" }
+# obs-render  = { path = "../obs/crates/obs-render" }
+# obs-tui     = { path = "../obs/crates/obs-tui" }
